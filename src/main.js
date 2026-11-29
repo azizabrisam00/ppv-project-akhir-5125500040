@@ -6,9 +6,9 @@ import { muat, simpan, ambilPesan } from './storage.js';
 
   const PROFILE_KEY = 'taskdo.profile.v1';
   const NS = 'http://www.w3.org/2000/svg';
-  const CROP_RATIO = 16 / 9;
+  const CROP_RATIO = 1;
   const CROP_CANVAS_WIDTH = 720;
-  const CROP_CANVAS_HEIGHT = 405;
+  const CROP_CANVAS_HEIGHT = 720;
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -271,6 +271,11 @@ import { muat, simpan, ambilPesan } from './storage.js';
     tomorrow.setDate(tomorrow.getDate() + 1);
     $('#todayBtn').setAttribute('aria-pressed', String(due === today));
     $('#tomorrowBtn').setAttribute('aria-pressed', String(due === dayKey(tomorrow)));
+    const selectedDate = $('#selectedTaskDate');
+    selectedDate.hidden = !due;
+    selectedDate.textContent = due
+      ? `Tanggal terpilih: ${new Date(`${due}T00:00:00`).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}`
+      : '';
   }
 
   function renderProfile() {
@@ -609,6 +614,7 @@ import { muat, simpan, ambilPesan } from './storage.js';
       $('#todayBtn').addEventListener('click', () => setTaskDue(0));
       $('#tomorrowBtn').addEventListener('click', () => setTaskDue(1));
       $('#taskDue').addEventListener('change', renderDateShortcuts);
+    renderDateShortcuts();
 
     renderList();
     profile = loadProfile();

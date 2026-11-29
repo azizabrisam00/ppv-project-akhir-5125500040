@@ -31,9 +31,11 @@ Fitur MVP mengacu pada charter: F1 Catat tugas + deadline, F2 Rekap belum/selesa
 ## P13
 - Deliverable: konsep produk (Tugas 7)
 - Fitur MVP: —
-- Bukti: dokumen konsep produk
+- Status Sprint 5: Selesai
+- Alasan: halaman konsep produk dibuat di docs/konsep/ dan memperbarui charter.
+- Bukti: commit 151da74
 
 ## P14
 - Deliverable: Demo Akhir
 - Fitur MVP: —
-- Bukti: demo + tautan
+- Bukti: Kit demo dipasang; bug profil diperbaiki"

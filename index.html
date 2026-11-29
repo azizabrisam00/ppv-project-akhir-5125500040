@@ -46,13 +46,15 @@
               <span class="deadline-label">Pilih Deadline</span>
               <button type="button" class="date-chip" id="todayBtn">Hari ini</button>
               <button type="button" class="date-chip" id="tomorrowBtn">Besok</button>
-              <label class="date-picker-btn" for="taskDue" aria-label="Pilih tanggal">
+              <label class="date-picker-btn" for="taskDue">
                 <img src="assets/icons/Icon_Kalender(DeadlineTugas)@2x.png" alt="" width="36" height="36">
+                <span>Pilih tanggal</span>
                 <input type="date" id="taskDue" name="due" tabindex="-1" aria-label="Tanggal tugas">
               </label>
+              <span class="selected-task-date" id="selectedTaskDate" aria-live="polite" hidden></span>
             </div>
             <div class="add-task-actions">
-              <button type="submit" class="form-submit" aria-label="Tambah tugas" title="Tambah tugas"><span aria-hidden="true">＋</span></button>
+              <button type="submit" class="form-submit" aria-label="Tambahkan tugas" title="Tambahkan tugas"><span aria-hidden="true">＋</span><span>Tambahkan tugas</span></button>
             </div>
           </form>
         </section>
@@ -71,13 +73,12 @@
       </main>
 
       <main class="page" id="page-stats" aria-labelledby="h-stats" hidden>
-        <div class="greeting">
-          <h1 id="h-stats">Statistik</h1>
-          <p class="muted">Lihat progres penyelesaian To Do List-mu.</p>
-        </div>
-
-        <section class="card" aria-label="Persentase penyelesaian">
-          <div class="card-body donut-card">
+        <div class="stats-layout">
+          <section class="card stats-summary" aria-label="Persentase penyelesaian">
+            <div class="card-body">
+              <h1 id="h-stats">Statistik</h1>
+              <p class="muted">Lihat progres penyelesaian To Do List-mu.</p>
+              <div class="donut-card">
             <svg class="donut" viewBox="0 0 120 120" role="img" aria-labelledby="donutTitle">
               <title id="donutTitle">Grafik lingkaran persentase To Do List selesai</title>
               <circle cx="60" cy="60" r="46" fill="none" stroke="#e6e0ef" stroke-width="14"/>
@@ -90,15 +91,17 @@
               <li><span class="dot dot-orange"></span> Selesai <strong id="statDone">0</strong></li>
               <li><span class="dot dot-light"></span> Aktif <strong id="statActive">0</strong></li>
             </ul>
-          </div>
-        </section>
+              </div>
+            </div>
+          </section>
 
-        <section class="card" aria-labelledby="h-week">
+          <section class="card stats-week" aria-labelledby="h-week">
           <div class="card-body">
             <h2 id="h-week" class="card-title">To Do List selesai 7 hari terakhir</h2>
             <svg class="bars" id="barChart" viewBox="0 0 300 160" role="img" aria-label="Diagram batang jumlah To Do List selesai per hari"></svg>
           </div>
-        </section>
+          </section>
+        </div>
 
         <p class="insight" id="insight"></p>
       </main>
@@ -136,7 +139,7 @@
           <div class="photo-crop-content">
             <h2 id="photoCropTitle">Atur potongan foto</h2>
             <div class="photo-crop-stage">
-              <canvas id="photoCropCanvas" width="720" height="405" aria-label="Pratinjau area foto yang akan dipotong"></canvas>
+              <canvas id="photoCropCanvas" width="720" height="720" aria-label="Pratinjau area foto yang akan dipotong"></canvas>
               <p class="photo-crop-hint">Geser foto untuk mengatur posisi</p>
             </div>
             <label class="photo-crop-zoom" for="photoCropZoom">
