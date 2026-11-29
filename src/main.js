@@ -611,6 +611,7 @@ import { muat, simpan, ambilPesan } from './storage.js';
       $('#taskDue').addEventListener('change', renderDateShortcuts);
 
     renderList();
+    profile = loadProfile();
     renderProfile();
     const start = (location.hash || '#tasks').slice(1);
     showPage(['tasks', 'stats', 'profile'].includes(start) ? start : 'tasks', false);
