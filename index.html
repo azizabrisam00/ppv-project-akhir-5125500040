@@ -210,5 +210,27 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
   <script src="src/ui-pustaka.js" defer></script>
   <script src="src/main.js" type="module"></script>
+  <script>
+  window.DEMO_KIT = {
+    kunciStorage: ['taskdo.tasks.v1', 'taskdo.profile.v1'],
+    isiContoh() {
+      const h = 86400000, now = Date.now();
+      const tgl = (n) => { const d = new Date(now + n * h);
+        return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
+      const t = (id, title, details, due, ago) => ({
+        id, title, details, due, done: ago !== null,
+        createdAt: now - 5 * h, completedAt: ago !== null ? now - ago * h : null });
+      localStorage.setItem('taskdo.tasks.v1', JSON.stringify([
+        t('d1', 'Laporan Praktikum PPV', 'Bab 1 sampai 3', tgl(1), null),
+        t('d2', 'Slide Presentasi Organisasi', '', tgl(0), null),
+        t('d3', 'Revisi Desain Poster', 'Klien lepas', tgl(3), null),
+        t('d4', 'Kuis Basis Data', '', tgl(-1), 0),
+        t('d5', 'Tugas Multimedia', '', tgl(-2), 1),
+        t('d6', 'Rapat Himpunan', '', tgl(-3), 2),
+      ]));
+    },
+  };
+</script>
+<script src="demo-kit.js"></script>
 </body>
 </html>
