@@ -1308,3 +1308,9 @@ body {
     border: 0;
   }
 }
+
+#demo-kit-panel button {
+  background: #ffffff;
+  color: #1f3b63;
+  font-weight: 600;
+}
