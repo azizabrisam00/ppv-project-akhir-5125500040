@@ -22,7 +22,7 @@ Fitur MVP mengacu pada charter: F1 Catat tugas + deadline, F2 Rekap belum/selesa
 - Bukti: src/main.js mengimpor src/komponen.js dan src/storage.js
 
 ## P12
-- Deliverable: komponen reusable + penyimpanan aman + README/CHANGELOG + tag v0.x
+- Deliverable: komponen reusable + penyimpanan aman + README/CHANGELOG + tag v0.4.0
 - Fitur MVP: F1, F2, F3, F4 (bila waktu cukup)
 - Status Sprint 4: Selesai (15/11/2026)
 - Alasan: komponen buatKartuTugas dipakai untuk semua item di daftar aktif dan selesai; penyimpanan aman memakai KUNCI berversi taskdo.tasks.v1 dan tahan data rusak maupun penyimpanan diblokir.
