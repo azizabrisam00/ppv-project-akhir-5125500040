@@ -1347,9 +1347,11 @@ body {
 .profile-view .btn { margin-right: 0; margin-left: 0; }
 .photo-crop-stage { aspect-ratio: 1 / 1; }
 
-.date-picker-btn { width: auto; min-width: 0; gap: 5px; padding: 0 4px; border-radius: 0; background: transparent; color: var(--purple-dark); font-size: 12px; white-space: nowrap; }
+.task-date-picker { position: relative; display: inline-flex; align-items: center; }
+.date-picker-btn { position: static; width: auto; min-width: 0; min-height: 24px; gap: 5px; padding: 0 4px; border: 0; border-radius: 0; background: transparent; color: var(--purple-dark); font-size: 12px; white-space: nowrap; }
 .date-picker-btn:hover { background: transparent; color: var(--purple); }
-.date-picker-btn input { z-index: 1; }
+.date-picker-btn:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.task-date-input { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; border: 0; opacity: 0; clip-path: inset(50%); pointer-events: none; }
 .selected-task-date { color: var(--purple-dark); font-size: 11px; font-weight: 600; white-space: nowrap; }
 .selected-task-date[hidden] { display: none; }
 .selected-task-date { flex-basis: 100%; margin-left: 0; }

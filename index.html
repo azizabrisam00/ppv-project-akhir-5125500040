@@ -46,11 +46,13 @@
               <span class="deadline-label">Pilih Deadline</span>
               <button type="button" class="date-chip" id="todayBtn">Hari ini</button>
               <button type="button" class="date-chip" id="tomorrowBtn">Besok</button>
-              <label class="date-picker-btn" for="taskDue">
-                <img src="assets/icons/Icon_Kalender(DeadlineTugas)@2x.png" alt="" width="36" height="36">
-                <span>Pilih tanggal</span>
-                <input type="date" id="taskDue" name="due" tabindex="-1" aria-label="Tanggal tugas">
-              </label>
+              <div class="task-date-picker">
+                <button type="button" class="date-picker-btn" id="taskDateTrigger" aria-label="Pilih tanggal deadline">
+                  <img src="assets/icons/Icon_Kalender(DeadlineTugas)@2x.png" alt="" width="36" height="36">
+                  <span>Pilih tanggal</span>
+                </button>
+                <input class="task-date-input" type="date" id="taskDue" name="due" tabindex="-1" aria-label="Tanggal tugas">
+              </div>
               <span class="selected-task-date" id="selectedTaskDate" aria-live="polite" hidden></span>
             </div>
             <div class="add-task-actions">

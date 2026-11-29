@@ -264,6 +264,18 @@ import { muat, simpan, ambilPesan } from './storage.js';
     renderDateShortcuts();
   }
 
+  function openTaskDatePicker() {
+    const input = $('#taskDue');
+    if (typeof input.showPicker === 'function') {
+      try {
+        input.showPicker();
+        return;
+      } catch (error) {}
+    }
+    input.focus();
+    input.click();
+  }
+
   function renderDateShortcuts() {
     const due = $('#taskDue').value;
     const today = dayKey(new Date());
@@ -613,6 +625,7 @@ import { muat, simpan, ambilPesan } from './storage.js';
     });
       $('#todayBtn').addEventListener('click', () => setTaskDue(0));
       $('#tomorrowBtn').addEventListener('click', () => setTaskDue(1));
+      $('#taskDateTrigger').addEventListener('click', openTaskDatePicker);
       $('#taskDue').addEventListener('change', renderDateShortcuts);
     renderDateShortcuts();
 
