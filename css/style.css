@@ -871,7 +871,6 @@ body { background: var(--white); }
   width: 32px;
   height: 32px;
   min-width: 32px;
-  aspect-ratio: 1;
   padding: 0;
   align-self: start;
   justify-self: center;
@@ -884,6 +883,10 @@ body { background: var(--white); }
 }
 .del-btn img { display: block; width: 23px; height: 23px; max-width: 23px; max-height: 23px; flex: 0 0 auto; object-fit: contain; object-position: center; filter: brightness(0) invert(1); }
 .del-btn:hover { background: var(--purple-dark); }
+.completed-group { margin-top: 18px; border-top-color: rgba(90, 74, 118, .28); }
+.completed-head[hidden] { display: none; }
+.completed-group summary { min-height: 52px; color: var(--text); font-size: 22px; font-weight: 700; font-style: italic; }
+.completed-group .disclosure { border-color: var(--purple-dark); }
 .empty { display: none; }
 .empty svg { display: none; }
 .bottom-nav {
@@ -1368,3 +1371,23 @@ body {
   .stats-week .card-title { font-size: 18px; }
   .selected-task-date { white-space: normal; }
 }
+
+.edit-btn {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--purple);
+  cursor: pointer;
+}
+.edit-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: var(--white);
+}
+.edit-btn:hover { background: var(--purple-dark); }
+.task-actions { display: flex; align-items: flex-start; justify-content: flex-end; gap: 6px; }

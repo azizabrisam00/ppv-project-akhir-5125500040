@@ -10,7 +10,7 @@ function formatDue(due) {
   return date.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
 }
 
-export function buatKartuTugas(tugas, { onToggle = () => {}, onHapus = () => {} } = {}) {
+export function buatKartuTugas(tugas, { onToggle = () => {}, onHapus = () => {}, onEdit = () => {} } = {}) {
   const kartu = document.createElement('li');
   kartu.className = 'task-card' + (tugas.done ? ' is-done' : '');
   kartu.dataset.id = tugas.id;
@@ -46,6 +46,15 @@ export function buatKartuTugas(tugas, { onToggle = () => {}, onHapus = () => {} 
     checkbox.addEventListener('change', () => onToggle(tugas, checkbox.checked, kartu));
     label.appendChild(checkbox);
     actions.appendChild(label);
+
+    const editButton = document.createElement('button');
+    editButton.type = 'button';
+    editButton.className = 'edit-btn';
+    editButton.setAttribute('aria-label', 'Edit tugas: ' + tugas.title);
+    editButton.title = 'Edit tugas';
+    editButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5V20h3.5L17.8 9.7l-3.5-3.5L4 16.5Zm16.1-9.6a1 1 0 0 0 0-1.4l-1.6-1.6a1 1 0 0 0-1.4 0l-1.3 1.3 3.5 3.5 1-1.8Z"/></svg>';
+    editButton.addEventListener('click', () => onEdit(tugas, kartu));
+    actions.appendChild(editButton);
   }
 
   const deleteButton = document.createElement('button');

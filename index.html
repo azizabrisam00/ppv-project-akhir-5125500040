@@ -46,6 +46,7 @@
               <span class="deadline-label">Pilih Deadline</span>
               <button type="button" class="date-chip" id="todayBtn">Hari ini</button>
               <button type="button" class="date-chip" id="tomorrowBtn">Besok</button>
+              <button type="button" class="date-chip" id="weekBtn">1 minggu lagi</button>
               <div class="task-date-picker">
                 <button type="button" class="date-picker-btn" id="taskDateTrigger" aria-label="Pilih tanggal deadline">
                   <img src="assets/icons/Icon_Kalender(DeadlineTugas)@2x.png" alt="" width="36" height="36">
@@ -56,7 +57,8 @@
               <span class="selected-task-date" id="selectedTaskDate" aria-live="polite" hidden></span>
             </div>
             <div class="add-task-actions">
-              <button type="submit" class="form-submit" aria-label="Tambahkan tugas" title="Tambahkan tugas"><span aria-hidden="true">＋</span><span>Tambahkan tugas</span></button>
+              <button type="button" class="form-cancel" id="cancelEditBtn" hidden>Batal</button>
+              <button type="submit" class="form-submit" id="taskSubmitBtn" aria-label="Tambahkan tugas" title="Tambahkan tugas"><span aria-hidden="true">＋</span><span>Tambahkan tugas</span></button>
             </div>
           </form>
         </section>

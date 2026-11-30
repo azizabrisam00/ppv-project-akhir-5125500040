@@ -59,6 +59,7 @@ import { muat, simpan, ambilPesan } from './storage.js';
   let tasks = [];
   let soundOn = true;
   let lastAddedId = null;
+  let editingTaskId = null;
   let profile = null;
   let profilePhotoDraft = '';
   let profilePhotoProcessing = false;
@@ -172,6 +173,7 @@ import { muat, simpan, ambilPesan } from './storage.js';
         groupTasks.forEach((task) => {
           const card = buatKartuTugas(task, {
             onToggle: (tugas, checked, kartu) => toggleTask(tugas.id, checked, kartu),
+            onEdit: (tugas) => startEditingTask(tugas),
             onHapus: (tugas, kartu) => bukaKonfirmasiHapus(
               tugas.title,
               () => removeTask(tugas.id, kartu)
@@ -281,8 +283,11 @@ import { muat, simpan, ambilPesan } from './storage.js';
     const today = dayKey(new Date());
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
+    const nextWeek = new Date();
+    nextWeek.setDate(nextWeek.getDate() + 7);
     $('#todayBtn').setAttribute('aria-pressed', String(due === today));
     $('#tomorrowBtn').setAttribute('aria-pressed', String(due === dayKey(tomorrow)));
+    $('#weekBtn').setAttribute('aria-pressed', String(due === dayKey(nextWeek)));
     const selectedDate = $('#selectedTaskDate');
     selectedDate.hidden = !due;
     selectedDate.textContent = due
@@ -474,6 +479,32 @@ import { muat, simpan, ambilPesan } from './storage.js';
     renderProfile();
   }
 
+  function startEditingTask(task) {
+    editingTaskId = task.id;
+    $('#taskTitle').value = task.title;
+    $('#taskDetails').value = task.details || '';
+    $('#taskDue').value = task.due || '';
+    $('#cancelEditBtn').hidden = false;
+    $('#taskSubmitBtn').setAttribute('aria-label', 'Simpan perubahan tugas');
+    $('#taskSubmitBtn').title = 'Simpan perubahan';
+    $('#taskSubmitBtn').innerHTML = '<span aria-hidden="true">✓</span><span>Simpan</span>';
+    renderDateShortcuts();
+    clearError();
+    $('#taskForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('#taskTitle').focus();
+  }
+
+  function cancelTaskEdit() {
+    editingTaskId = null;
+    $('#taskForm').reset();
+    $('#cancelEditBtn').hidden = true;
+    $('#taskSubmitBtn').setAttribute('aria-label', 'Tambahkan tugas');
+    $('#taskSubmitBtn').title = 'Tambahkan tugas';
+    $('#taskSubmitBtn').innerHTML = '<span aria-hidden="true">＋</span><span>Tambahkan tugas</span>';
+    clearError();
+    renderDateShortcuts();
+  }
+
   function onSubmit(e) {
     e.preventDefault();
     const input = $('#taskTitle');
@@ -484,22 +515,34 @@ import { muat, simpan, ambilPesan } from './storage.js';
     if (title.length < 3) return showError('Tulis nama tugas minimal 3 karakter.');
     clearError();
 
-    const task = {
-      id: 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
-      title,
+    if (editingTaskId) {
+      const existing = tasks.find((t) => t.id === editingTaskId);
+      if (existing) {
+        existing.title = title;
+        existing.details = $('#taskDetails').value.trim();
+        existing.due = $('#taskDue').value;
+        lastAddedId = existing.id;
+        tampilToast('To Do List diperbarui');
+      }
+      editingTaskId = null;
+    } else {
+      const task = {
+        id: 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+        title,
         details: $('#taskDetails').value.trim(),
-      due: $('#taskDue').value,
-      done: false,
-      createdAt: Date.now(),
-      completedAt: null
-    };
-    tasks.push(task);
+        due: $('#taskDue').value,
+        done: false,
+        createdAt: Date.now(),
+        completedAt: null
+      };
+      tasks.push(task);
+      lastAddedId = task.id;
+      tampilToast('To Do List ditambahkan');
+    }
+
     saveTasks();
-    lastAddedId = task.id;
-      $('#taskForm').reset();
-      renderDateShortcuts();
+    cancelTaskEdit();
     sfx.add();
-    tampilToast('To Do List ditambahkan');
     renderList();
     input.focus();
   }
@@ -625,8 +668,9 @@ import { muat, simpan, ambilPesan } from './storage.js';
     });
       $('#todayBtn').addEventListener('click', () => setTaskDue(0));
       $('#tomorrowBtn').addEventListener('click', () => setTaskDue(1));
+      $('#weekBtn').addEventListener('click', () => setTaskDue(7));
+      $('#cancelEditBtn').addEventListener('click', cancelTaskEdit);
       $('#taskDateTrigger').addEventListener('click', openTaskDatePicker);
-      $('#taskDue').addEventListener('change', renderDateShortcuts);
     renderDateShortcuts();
 
     renderList();
