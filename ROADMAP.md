@@ -5,6 +5,8 @@ Fitur MVP mengacu pada charter: F1 Catat tugas + deadline, F2 Rekap belum/selesa
 ## P09
 - Deliverable: charter, repositori proyek, pustaka UI terpasang (≥ 3 komponen), berkas pembungkus, DEPENDENCIES.md
 - Fitur MVP: tampilan F1 dan F2 memakai komponen pustaka
+- Status Sprint 1: Selesai
+- Alasan: Bootstrap 5.3.3 terkunci via CDN dengan komponen Card, Modal, Toast, dan Button; DEPENDENCIES.md dan pembungkus src/ui-pustaka.js tersedia.
 - Bukti: commit docs: charter/roadmap, DEPENDENCIES.md, screenshot 400 px dan laptop
 
 ## P10
@@ -36,6 +38,8 @@ Fitur MVP mengacu pada charter: F1 Catat tugas + deadline, F2 Rekap belum/selesa
 - Bukti: commit 151da74
 
 ## P14
-- Deliverable: Demo Akhir
-- Fitur MVP: —
-- Bukti: Kit demo dipasang; bug profil diperbaiki"
+- Deliverable: Demo Akhir (demo langsung, slide PDF, repositori bertag v1.0.0)
+- Fitur MVP: F1-F4 sudah ada; ditambah perbaikan dari uji usability
+- Status Sprint 6: Selesai (30/11/2026)
+- Alasan: kit demo dipasang dengan data contoh (isiContoh) dan panel waktu; bug profil tidak termuat saat aplikasi dibuka diperbaiki; tiga temuan uji usability (30/11/2026, 3 pengguna) ditindaklanjuti: tombol "Tambahkan tugas" dan teks arahan, tombol deadline "1 minggu lagi", dan fitur edit tugas. Pengelompokan tugas (folder) belum dikerjakan dan masuk rencana pengembangan, begitu pula ekspor JSON.
+- Bukti: 0fdc73b, 9a44000, 2f9876b, 861f82d, aceb249, d3a6b2b, tag v1.0.0
